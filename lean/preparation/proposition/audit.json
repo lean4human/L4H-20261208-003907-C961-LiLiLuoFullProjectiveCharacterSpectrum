@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Includes the binary field and all prime-power sizes.",
+      "clause": "finite-field",
+      "conclusion": "The nonexistence statement is uniform in q.",
+      "definitions": "K is a finite field. Its cardinality is a prime power, and every finite field of prime-power size admits such a representation.",
+      "dependencies": "Section 1 fixes q, V = F_q^k and PG(k − 1,q). Field isomorphisms preserve span, subspace dimensions and incidence.",
+      "hypotheses": "The field structure and Fintype instance encode the exact field domain of Section 1.",
+      "nonvacuity": "Finite fields exist for every prime power, including q = 2.",
+      "quantifiers": "Quantifies universally over finite fields and the three size parameters.",
+      "scope_and_credit": "The two display languages both quantify over every prime power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints r = 2 and r = k − 2 are included. Remark 3.4 settles the included pair (4,2).",
+      "clause": "parameter-range",
+      "conclusion": "Precisely the explicitly displayed range of Problem 5.1, with the projective size condition from Conjecture 1.",
+      "definitions": "n is the total multiplicity, k the ambient vector dimension and r the projective codimension.",
+      "dependencies": "Conjecture 1 gives k ≤ n and Problem 5.1 gives the remaining r range.",
+      "hypotheses": "r + 2 ≤ k expresses r ≤ k − 2 since r ≥ 2. The chain forces 4 ≤ k ≤ n and precludes truncated subtraction of r from either k or n.",
+      "nonvacuity": "For instance (n,k,r) = (9,4,2) satisfies the range and reaches the threshold.",
+      "quantifiers": "All n, k and r satisfying the displayed size constraints.",
+      "scope_and_credit": "Both display languages use integers with conditions forcing natural-valued parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For (k,r) = (4,2), n = 9 gives equality. n = 8 instead falls under Theorem 1.2(i).",
+      "clause": "nonexistence-threshold",
+      "conclusion": "Forbids every r-FCS projective system when n − r + 1 ≥ 2^(k − r + 1).",
+      "definitions": "The antecedent is the complement of the strict inequality in Conjecture 1.",
+      "dependencies": "Theorem 1.2(i) proves the converse existence implication for 1 ≤ r ≤ k ≤ n. Together they imply the biconditional in this range. Equation (1) makes L_r attainment equivalent to exact-size fullness.",
+      "hypotheses": "The comparison includes equality and all larger sizes.",
+      "nonvacuity": "The proposition is proved or refuted by the behavior of actual projective systems above threshold, where arbitrary sizes can be formed by repeating a basis occurrence.",
+      "quantifiers": "For each fixed q,n,k,r in scope, negate the existence of any family satisfying the system and fullness predicates.",
+      "scope_and_credit": "The original Problem 5.1 presents the existence question at this threshold. The site fixes the negative answer as its proposition in both languages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated and proportional representatives contribute separately. Scalar changes preserve membership in each subspace.",
+      "clause": "projective-multiset",
+      "conclusion": "The witness domain equals the original rank-k projective multisets of total multiplicity n.",
+      "definitions": "A nonzero vector determines a one-dimensional subspace. Count indices per represented point, or enumerate a projective multiset and choose a nonzero representative for each occurrence.",
+      "dependencies": "Section 1 describes the column representatives repeated according to multiplicity.",
+      "hypotheses": "The individual nonzero and collective full-span conditions give valid points and rank k.",
+      "nonvacuity": "A basis represents k spanning points, and repetition realizes every total multiplicity n ≥ k.",
+      "quantifiers": "An existential witness would enumerate exactly n labeled occurrences in K^k.",
+      "scope_and_credit": "The English and Chinese assumptions both retain positive point multiplicities, spanning, and exact total multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Flats may carry mass zero. Several flats may have the same character.",
+      "clause": "flats-and-counting",
+      "conclusion": "The range computes the character spectrum of the corresponding projective multiset.",
+      "definitions": "Projectivization identifies vector rank k − r with projective codimension r. Finset.univ.filter counts the labeled occurrences whose vectors lie in W.",
+      "dependencies": "Section 1 defines Char_M and the family of codimension-r flats, and Target.lean lines 4–13 implements both.",
+      "hypotheses": "k − r ≥ 2 in scope, and ambient finrank is k.",
+      "nonvacuity": "A coordinate subspace has the required rank for every parameter in scope.",
+      "quantifiers": "The range runs over all subspaces of the prescribed rank. Each occurrence is tested for membership in that subspace.",
+      "scope_and_credit": "Both display assumptions use the same codimension and multiplicity-counting convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints, zero and n − r, are required.",
+      "clause": "full-interval",
+      "conclusion": "Equality of the complete character range is equivalent to Definition 1.1 and its complementary version.",
+      "definitions": "Set.Iic on natural numbers is the mass interval. The complement map m ↦ n − m yields the interval r through n.",
+      "dependencies": "Definition 1.1 and Equation (1) supply the spectrum definition and interval bound.",
+      "hypotheses": "Spanning forces at least r occurrences outside any codimension-r flat, since their images must span the r-dimensional quotient.",
+      "nonvacuity": "A basis gives fullness for n = k by Lemma 3.1, and Theorem 1.2(i) gives all lengths below threshold.",
+      "quantifiers": "Each m from 0 to n − r is realized by some codimension-r flat. All character values stay within that interval.",
+      "scope_and_credit": "The English and Chinese statements and assumptions agree on the entire interval and complementary characters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 3.3 requires both r − 1 occurrences outside one common projective (k − r)-flat and witnesses among its hyperplanes.",
+      "clause": "unrestricted-realization",
+      "conclusion": "Universal nonexistence above threshold also excludes systems outside the common-flat configuration in the final sentence of Problem 5.1.",
+      "definitions": "W ranges over the full Grassmannian of vector rank k − r.",
+      "dependencies": "Problem 5.1 and Proposition 3.3 delimit the unrestricted and common-flat cases.",
+      "hypotheses": "There is no common ambient subflat restriction on the witnessing flats.",
+      "nonvacuity": "The full Grassmannian includes every permissible flat, and the existence construction below threshold uses a particular family of them.",
+      "quantifiers": "Range membership gives an independent existential W for each m.",
+      "scope_and_credit": "Both language statements allow different witnessing flats for different characters.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea668535c090fc6061d9e70af252cb2c8db10d56a293c7977420e6f3c8e3256c",
+  "repository": "lean4human/L4H-20261208-003907-C961-LiLiLuoFullProjectiveCharacterSpectrum",
+  "reviewer_operation": "site-review-SS-ekljz1NrnxX2jyzW9JBZyQYUFGj18TCgIlrzVfo0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 5.1 explicitly reduces the open portion of Conjecture 1 to existence at n−r+1 ≥ 2^(k−r+1). The target and both display languages fix the negative answer. This is the contrapositive of existence implying strict inequality, including equality at the cutoff. Theorem 1.2(i) proves existence below the cutoff for every prime power and 1 ≤ r ≤ k ≤ n, so no sufficiency case in the requested range is missing from the source-level biconditional. For a system of total multiplicity s ≤ n, Equation (1) bounds its number of distinct characters by s−r+1. Attaining n−r+1 forces s=n and every character from 0 to n−r to occur. The exact Lean witness corresponds in both directions to a projective multiset as in §1 and gives the entire codimension-r range. It includes all systems beyond the common-flat configuration, since each character has its own witness anywhere in the ambient space. The cited pinned Lean theorem supplies necessity and the adaptation proves the frozen nonexistence proposition. The sufficiency cited here is the paper’s construction.",
+  "source_digest": "e408865b936cfbf1fc000c4edfd9907fffab510bc25105eb9c6dfcd6ef19ddd1",
+  "target_id": "proposition"
+}

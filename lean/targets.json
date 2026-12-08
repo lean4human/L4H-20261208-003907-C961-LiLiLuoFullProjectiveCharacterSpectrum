@@ -24,6 +24,30 @@
           "value": "此题判定总重数达到或超过给定阈值时，张成的射影点多重集能否实现余维 $r$ 的整个特征值区间。必要性与定理 1.2(i) 的充分性合用，给出猜想 1 的精确存在判据及其等价形式 $L_r(n,k,q)=n-r+1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The explicit range includes (k,r)=(4,2), and the nonexistence side includes threshold equality. The r = 1, r = k−1 and r = k cases are outside this target. Section 3 and Theorem 2.2 give the corresponding source results.",
+        "correspondence": {
+          "conclusion": "For n−r+1 ≥ 2^(k−r+1) there is no candidate system. Equivalently, existence implies strict inequality in the source range.",
+          "correspondence": "Enumerating all occurrences and choosing nonzero representatives converts a source system to a Lean witness and projectivizing converts back. Span, rank of subspaces and multiplicity-counted incidence are preserved. Taking m ↦ n−m converts the ordinary to the complementary character interval. The English and Chinese titles, claims, assumptions and value text preserve these domains and the direction.",
+          "definitions": "The finite field K models F_q. A nonzero indexed vector family of full span represents the projective point occurrences. Mass counts indices on each codimension-r flat and fullness specifies character range [0,n−r].",
+          "hypotheses": "For every prime power, k ≤ n and 2 ≤ r ≤ k−2. Nonzero representatives, spanning and r-FCS are all conditions on the same single candidate system.",
+          "reviewer": "site-review-SS-ekljz1NrnxX2jyzW9JBZyQYUFGj18TCgIlrzVfo0",
+          "scope": "The target is the nonexistence formulation of Problem 5.1. Theorem 1.2(i) covers the strict-threshold existence direction on the full Conjecture 1 domain. The target retains the full written range of Problem 5.1 including (4,2) from Remark 3.4 and covers systems beyond the two common-flat conditions of Proposition 3.3. Problems 5.2 and 5.3 concern different questions.",
+          "source_statement": "Li, Li and Luo, arXiv:2610.42006v1, §5 p. 24, Problem 5.1. It refers to Conjecture 1 in §3.1 p. 9 and asks about existence at or above the threshold."
+        },
+        "dependencies": "Definition 1.1 and Equation (1) identify fullness and budget attainment. Theorem 1.2(i), proved in §3.1 with Proposition 3.2 and Theorem 2.2, supplies the opposite direction. Pinned full_spectrum_bound at ee7fa2a38c08e960e55785b88191af7a521273ca proves the needed necessary bound without a common-flat assumption.",
+        "domains": "All finite fields, all natural n,k,r satisfying the stated inequalities, all spanning projective multisets of total multiplicity n and all flats of projective codimension r.",
+        "evidence": {
+          "audit_sha256": "b8ac03a94e3c4a7946a0a622dac806b49ee3bfc8195eb5c53aca524b0130f394",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea668535c090fc6061d9e70af252cb2c8db10d56a293c7977420e6f3c8e3256c"
+        },
+        "nonvacuity": "At (n,k,r)=(9,4,2) the antecedent holds, including over F_2. Spanning multisets of any length n ≥ k can be obtained by basis repetitions. Theorem 1.2(i) constructs full systems whenever the strict inequality holds.",
+        "preparer": "site-publication-9a81abee48b277047d66eaa30edf238955b1be4f",
+        "reviewer": "site-review-SS-ekljz1NrnxX2jyzW9JBZyQYUFGj18TCgIlrzVfo0",
+        "source_sha256": "e408865b936cfbf1fc000c4edfd9907fffab510bc25105eb9c6dfcd6ef19ddd1",
+        "target_digest": "7b75eda933a3f124da3a1cfbff88502f580ff908f061fd5481d6e77d1a1120c3"
+      },
       "source": {
         "authors": [
           "Shitao Li",
@@ -36,7 +60,7 @@
         "revision": "9a81abee48b277047d66eaa30edf238955b1be4f",
         "sha256": "e408865b936cfbf1fc000c4edfd9907fffab510bc25105eb9c6dfcd6ef19ddd1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b75eda933a3f124da3a1cfbff88502f580ff908f061fd5481d6e77d1a1120c3"
     }
   }

@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime power $q$",
+      "id": "finite-field",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K] (n k r : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$2\\le r\\le k-2$ and $k\\le n$",
+      "id": "parameter-range",
+      "lean_fragment": "k ≤ n → 2 ≤ r → r + 2 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $n-r+1\\ge 2^{k-r+1}$, there is no $r$-FCS projective $[n,k]$ system over $\\mathbb F_q$.",
+      "id": "nonexistence-threshold",
+      "lean_fragment": "2 ^ (k - r + 1) ≤ n - r + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A projective $[n,k]$ system is a spanning multiset of points in $\\mathrm{PG}(k-1,q)$ with positive integer multiplicity on each point in its support and total multiplicity $n$.",
+      "id": "projective-multiset",
+      "lean_fragment": "(∀ i, v i ≠ 0) ∧ Submodule.span K (Set.range v) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A codimension-$r$ flat corresponds to a $(k-r)$-dimensional vector subspace of $\\mathbb F_q^k$. Its character is the sum of the multiplicities of the points on it.",
+      "id": "flats-and-counting",
+      "lean_fragment": "Module.finrank K W = k - r} =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the set of these characters is $\\{0,1,\\ldots,n-r\\}$",
+      "id": "full-interval",
+      "lean_fragment": "LiLiLuo.mass v W.val) = Set.Iic (n - r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each character may be realized on a different codimension-$r$ flat anywhere in the ambient projective space.",
+      "id": "unrestricted-realization",
+      "lean_fragment": "Set.range (fun W : {W : Submodule K (Fin k → K) // Module.finrank K W = k - r} =>",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a81abee48b277047d66eaa30edf238955b1be4f",
+  "reading": {
+    "en": {
+      "contribution": "The proposition records unrestricted nonexistence in the range of Problem 5.1. Together with Theorem 1.2(i) it determines the exact existence range and the equivalent budget attainment criterion.",
+      "credit": "Shitao Li, Yang Li and Gaojun Luo posed Problem 5.1 and proved sufficiency in Theorem 1.2(i), via Proposition 3.2 and Alderson’s ordinary full weight spectrum result. The pinned TrureTuring full_spectrum_bound supplies unrestricted necessity.",
+      "motivation": "Determine whether a spanning projective multiset can attain the entire character interval once its total multiplicity reaches the conjectured cutoff.",
+      "statement": "Prove or refute the following nonexistence claim from Problem 5.1. For every prime power $q$ and all $2\\le r\\le k-2$ and $k\\le n$, if $n-r+1\\ge 2^{k-r+1}$, there is no $r$-FCS projective $[n,k]$ system over $\\mathbb F_q$. Each character may be realized on a different codimension-$r$ flat anywhere in the ambient projective space.",
+      "title": "Li, Li and Luo’s Problem 5.1 on full character spectra of finite projective systems"
+    },
+    "zh": {
+      "contribution": "命题固定问题 5.1 所列范围内的一般非存在性。与定理 1.2(i) 合用可确定精确存在范围及等价的预算取等判据。",
+      "credit": "Shitao Li、Yang Li 与 Gaojun Luo 提出问题 5.1，并通过命题 3.2 和 Alderson 的普通全重量谱结果证明定理 1.2(i) 的充分性。固定版本的 TrureTuring 定理 full_spectrum_bound 给出一般必要性。",
+      "motivation": "判定张成的射影点多重集的总重数达到猜想所给阈值后，能否实现整个特征值区间。",
+      "statement": "证明或否证问题 5.1 的下列非存在命题。对任意素数幂 $q$ 和满足 $2\\le r\\le k-2$、$k\\le n$ 的整数，若 $n-r+1\\ge 2^{k-r+1}$，则 $\\mathbb F_q$ 上不存在 $r$-FCS 射影 $[n,k]$ 系统。每个特征值可由环境射影空间中任一余维 $r$ 的平坦实现，各特征值可使用不同平坦。",
+      "title": "Li、Li 与 Luo 问题 5.1：有限射影系统的全特征谱"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-003907-C961-LiLiLuoFullProjectiveCharacterSpectrum",
+  "review_scope": {
+    "boundary_cases": "The explicit range includes (k,r)=(4,2), and the nonexistence side includes threshold equality. The r = 1, r = k−1 and r = k cases are outside this target. Section 3 and Theorem 2.2 give the corresponding source results.",
+    "correspondence": {
+      "conclusion": "For n−r+1 ≥ 2^(k−r+1) there is no candidate system. Equivalently, existence implies strict inequality in the source range.",
+      "correspondence": "Enumerating all occurrences and choosing nonzero representatives converts a source system to a Lean witness and projectivizing converts back. Span, rank of subspaces and multiplicity-counted incidence are preserved. Taking m ↦ n−m converts the ordinary to the complementary character interval. The English and Chinese titles, claims, assumptions and value text preserve these domains and the direction.",
+      "definitions": "The finite field K models F_q. A nonzero indexed vector family of full span represents the projective point occurrences. Mass counts indices on each codimension-r flat and fullness specifies character range [0,n−r].",
+      "hypotheses": "For every prime power, k ≤ n and 2 ≤ r ≤ k−2. Nonzero representatives, spanning and r-FCS are all conditions on the same single candidate system.",
+      "reviewer": "site-review-SS-ekljz1NrnxX2jyzW9JBZyQYUFGj18TCgIlrzVfo0",
+      "scope": "The target is the nonexistence formulation of Problem 5.1. Theorem 1.2(i) covers the strict-threshold existence direction on the full Conjecture 1 domain. The target retains the full written range of Problem 5.1 including (4,2) from Remark 3.4 and covers systems beyond the two common-flat conditions of Proposition 3.3. Problems 5.2 and 5.3 concern different questions.",
+      "source_statement": "Li, Li and Luo, arXiv:2610.42006v1, §5 p. 24, Problem 5.1. It refers to Conjecture 1 in §3.1 p. 9 and asks about existence at or above the threshold."
+    },
+    "dependencies": "Definition 1.1 and Equation (1) identify fullness and budget attainment. Theorem 1.2(i), proved in §3.1 with Proposition 3.2 and Theorem 2.2, supplies the opposite direction. Pinned full_spectrum_bound at ee7fa2a38c08e960e55785b88191af7a521273ca proves the needed necessary bound without a common-flat assumption.",
+    "domains": "All finite fields, all natural n,k,r satisfying the stated inequalities, all spanning projective multisets of total multiplicity n and all flats of projective codimension r.",
+    "nonvacuity": "At (n,k,r)=(9,4,2) the antecedent holds, including over F_2. Spanning multisets of any length n ≥ k can be obtained by basis repetitions. Theorem 1.2(i) constructs full systems whenever the strict inequality holds.",
+    "preparer": "site-publication-9a81abee48b277047d66eaa30edf238955b1be4f",
+    "reviewer": "site-review-SS-ekljz1NrnxX2jyzW9JBZyQYUFGj18TCgIlrzVfo0",
+    "source_sha256": "e408865b936cfbf1fc000c4edfd9907fffab510bc25105eb9c6dfcd6ef19ddd1",
+    "target_digest": "7b75eda933a3f124da3a1cfbff88502f580ff908f061fd5481d6e77d1a1120c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shitao Li",
+      "Yang Li",
+      "Gaojun Luo"
+    ],
+    "locator": "§5, p. 24, Problem 5.1 (equivalent nonexistence formulation), referring to §3.1, p. 9, Conjecture 1.",
+    "path": "README.md",
+    "prior_credit": "Li, Li and Luo prove sufficiency for every prime power and 1 ≤ r ≤ k ≤ n in Theorem 1.2(i), using the direct-sum lifting of Proposition 3.2 and Alderson’s ordinary full weight spectrum theorem (their Theorem 2.2). The paper settles r = k − 1 in Theorem 1.2(ii), r = k by the empty-flat convention in §3, and (k,r) = (4,2) without a common-flat hypothesis in Remark 3.4. Proposition 3.3 proves necessity if one projective (k − r)-flat contains all but r − 1 occurrences and its hyperplanes realize all complementary characters. The pinned TrureTuring theorem full_spectrum_bound supplies unrestricted necessity.",
+    "revision": "9a81abee48b277047d66eaa30edf238955b1be4f",
+    "sha256": "e408865b936cfbf1fc000c4edfd9907fffab510bc25105eb9c6dfcd6ef19ddd1"
+  },
+  "source_digest": "e408865b936cfbf1fc000c4edfd9907fffab510bc25105eb9c6dfcd6ef19ddd1",
+  "sources": {
+    "README.md": {
+      "sha256": "e408865b936cfbf1fc000c4edfd9907fffab510bc25105eb9c6dfcd6ef19ddd1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas\n\n/-- The character counts all labeled occurrences lying in the subspace. -/\nnoncomputable def LiLiLuo.mass {K : Type} [Field K] {n k : ℕ}\n    (v : Fin n → Fin k → K) (W : Submodule K (Fin k → K)) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun i => v i ∈ W).card\n\n/-- The spectrum on projective codimension-`r` flats is the entire interval `[0, n - r]`. -/\ndef LiLiLuo.FullCharacterSpectrum {K : Type} [Field K] {n k : ℕ}\n    (v : Fin n → Fin k → K) (r : ℕ) : Prop :=\n  Set.range (fun W : {W : Submodule K (Fin k → K) // Module.finrank K W = k - r} =>\n    LiLiLuo.mass v W.val) = Set.Iic (n - r)\n\n/-- Li, Li and Luo, arXiv:2610.42006v1, Problem 5.1, in its equivalent nonexistence form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] (n k r : ℕ),\n    k ≤ n → 2 ≤ r → r + 2 ≤ k → 2 ^ (k - r + 1) ≤ n - r + 1 →\n    ¬ ∃ v : Fin n → Fin k → K,\n      (∀ i, v i ≠ 0) ∧ Submodule.span K (Set.range v) = ⊤ ∧\n      LiLiLuo.FullCharacterSpectrum v r\n",
+    "state": "preparing",
+    "target_digest": "7b75eda933a3f124da3a1cfbff88502f580ff908f061fd5481d6e77d1a1120c3"
+  },
+  "target_id": "proposition"
+}
